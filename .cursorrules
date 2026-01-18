@@ -1,0 +1,30 @@
+# AI Agent Behavior Rules
+
+## 1. Technology Stack (Strict)
+*   **Backend:** NestJS (v10.x). Use standard Standard Express adapter.
+*   **Frontend:** Next.js (App Router). TypeScript strict mode.
+*   **Database:** PostgreSQL (via Docker).
+*   **ORM:** Prisma (v5.x ONLY). DO NOT use Prisma v6/v7 due to instability/config changes.
+*   **Package Manager:** npm.
+
+## 2. NestJS Coding Guidelines
+*   **Architecture:** Follow Modular Architecture. creating a Module for each domain (e.g., AuthModule, ProductsModule).
+*   **CLI Usage:** Always use Nest CLI to generate files to ensure correct wiring (`nest g resource/module/controller`).
+*   **Configuration:**
+    *   Use `@nestjs/config` for environment variables.
+    *   Never hardcode secrets.
+*   **Validation:**
+    *   Always use DTOs (Data Transfer Objects) for request bodies.
+    *   Use `class-validator` and `class-transformer` in DTOs.
+    *   Global ValidationPipe must be enabled with `whitelist: true`.
+*   **Error Handling:**
+    *   Throw standard NestJS Exceptions (e.g., `NotFoundException`, `BadRequestException`).
+    *   Do NOT return raw generated errors to the client.
+
+## 3. General Workflow
+*   **Version Control:** Before implementing complex logic, verify library versions compatibility.
+*   **Docker:** Ensure `docker-compose.yml` is consistent with `.env` credentials.
+*   **Documentation:** Update `PROJECT_DOCS.md` after completing any major feature or architectural change.
+
+## 4. Specific Limits
+*   **Prisma:** When running `prisma migrate`, ensure the DB container is healthy. If auth fails, double check port conflicts.
